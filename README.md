@@ -28,12 +28,9 @@ A precedent radar for stalled approvals: surfaces similar resolved tickets and p
 
 <img src="assets/demo/panel-flagged.png" alt="Precedent and Stall Card on MOBL-67" width="720" />
 
-**Stall card on `MOBL-67`**
-
 | | |
 |---|---|
 | ![](assets/demo/panel-clean.png) | ![](assets/demo/rovo-agent.png) |
-| **Clean issue — not falsely flagged** | **Handoff Agent in Rovo Chat** |
 
 <br/>
 <sub>Live on <code>one-atlas-wywx.atlassian.net</code> — narrated demo video: YouTube link coming soon.</sub>
