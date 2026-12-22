@@ -6,7 +6,7 @@ modules:
         function: precedentResolver
       render: native
       title: Precedent & Stall Card
-      icon: https://raw.githubusercontent.com/kuyacarlo/dealblocker/main/assets/dealblocker-icon.svg
+      icon: https://raw.githubusercontent.com/kuyacarlo/dealblocker/main/assets/logo-icon.svg
   function:
     - key: precedentResolver
       handler: resolvers/precedent.handler
