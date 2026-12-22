@@ -24,18 +24,15 @@ A precedent radar for stalled approvals: surfaces similar resolved tickets and p
 
 ## Demo
 
-<div align="center">
+**Flagged — `MOBL-67` stalled approval** (high-confidence precedent `MOBL-61`, approver `JC Santos`)
 
-<img src="assets/demo/panel-flagged.png" alt="Precedent and Stall Card on MOBL-67" width="720" />
+<img src="assets/demo/panel-flagged.png" alt="Precedent and Stall Card on MOBL-67" width="900" />
 
-| | |
+| **Clean — `MOBL-61` not stalled** | **Rovo agent — `Precedent & Handoff Agent` advisory brief** |
 |---|---|
 | ![](assets/demo/panel-clean.png) | ![](assets/demo/rovo-agent.png) |
 
-<br/>
 <sub>Live on <code>one-atlas-wywx.atlassian.net</code> — narrated demo video: YouTube link coming soon.</sub>
-
-</div>
 
 ---
 
