@@ -1,0 +1,61 @@
+{
+ "t0": 1797356532497,
+ "collapsedAt": 18.768,
+ "beats": [
+  {
+   "label": "1 · Approval request waiting on approver",
+   "box": {
+    "x": 36,
+    "y": 118,
+    "width": 848,
+    "height": 28
+   },
+   "t0": 19.677,
+   "t1": 21.178
+  },
+  {
+   "label": "2 · Stall banner (13266h since activity)",
+   "box": {
+    "x": 373.5625,
+    "y": -77.734375,
+    "width": 176.859375,
+    "height": 16
+   },
+   "t0": 24,
+   "t1": 25.802
+  },
+  {
+   "label": "3 · Ranked precedents with approver citations",
+   "box": {
+    "x": 52,
+    "y": 520.265625,
+    "width": 820,
+    "height": 16
+   },
+   "t0": 27.869,
+   "t1": 29.673
+  },
+  {
+   "label": "4 · Approver accountId cited on precedent",
+   "box": {
+    "x": 60,
+    "y": 824.265625,
+    "width": 804,
+    "height": 16
+   },
+   "t0": 31.524,
+   "t1": 33.025
+  },
+  {
+   "label": "5 · Precedents are advisory — similar is not identical",
+   "box": {
+    "x": 52,
+    "y": 578.265625,
+    "width": 820,
+    "height": 16
+   },
+   "t0": 34.895,
+   "t1": 36.897
+  }
+ ]
+}
