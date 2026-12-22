@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/logo-full-1120.png" alt="DealBlocker Radar Logo" width="120" />
+<img src="assets/dealblocker-icon.svg" alt="DealBlocker Radar Logo" width="120" />
 
 # DealBlocker Radar
 
