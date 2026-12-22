@@ -1,0 +1,120 @@
+modules:
+  jira:issuePanel:
+    - key: precedent-stall-card
+      resource: main
+      resolver:
+        function: precedentResolver
+      render: native
+      title: Precedent & Stall Card
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  function:
+    - key: precedentResolver
+      handler: resolvers/precedent.handler
+    - key: findPrecedentAction
+      handler: actions/findPrecedent.handler
+    - key: getStallSignalsAction
+      handler: actions/getStallSignals.handler
+  action:
+    - key: find_precedent
+      name: Find precedent
+      function: findPrecedentAction
+      actionVerb: GET
+      description: >-
+        Find similar resolved approval requests and policy pages for a stalled
+        cross-team request. Results are advisory precedents with confidence
+        labels; they are never claimed to be identical to the request.
+      inputs:
+        query:
+          title: Query
+          type: string
+          required: false
+          description: >-
+            Natural-language description of the approval ask, e.g. "custom EU
+            data-retention terms" or "exception to the standard DPA".
+        issueKey:
+          title: Issue key
+          type: string
+          required: false
+          description: >-
+            Optional Jira issue key to rank precedents against. When omitted,
+            ranking uses the query text only.
+    - key: get_stall_signals
+      name: Get stall signals
+      function: getStallSignalsAction
+      actionVerb: GET
+      description: >-
+        Deterministic stall detection for a JSM/Jira request: hours since last
+        activity, status category, and waiting-state signals. No LLM involved.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: Jira issue key of the request to evaluate, e.g. SEC-12.
+  rovo:agent:
+    - key: precedent-handoff-agent
+      name: Precedent & Handoff Agent
+      description: >-
+        Surfaces precedents for stalled cross-team approvals and drafts
+        handoff briefs. A human reviews and sends every brief.
+      prompt: resource:agent-prompt;prompt.md
+      conversationStarters:
+        - Has Security approved this before?
+        - Why is this request stalled?
+        - Draft a handoff brief for the approver
+      actions:
+        - find_precedent
+        - get_stall_signals
+      skills:
+        - precedent-handoff
+  rovo:skill:
+    - key: precedent-handoff
+      source:
+        dir: skills/precedent-handoff
+      dependencies:
+        tools:
+          - find_precedent
+          - get_stall_signals
+  rovo:mcp:
+    - key: dealdesk-precedent
+      name: DealDesk Precedent
+      tools:
+        - find_precedent
+        - get_stall_signals
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+  - key: agent-prompt
+    path: src/rovo
+permissions:
+  scopes:
+    - read:me
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - read:servicedesk-request
+    - read:confluence-content.all
+    - write:confluence-content
+    - search:confluence
+    - read:confluence-space.summary
+    - read:space:confluence
+    - read:page:confluence
+    - write:page:confluence
+    - storage:app
+    - read:graph:issue:jira
+    - read:graph:page:confluence
+    - read:graph:user:atlassian
+    - read:graph:team:atlassian
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/5eccb300-374b-44ee-b687-2e6944c0235c
+  rovo:
+    tag: dealblk
+    description: Find precedent for stalled cross-team approvals
+    keywords:
+      - precedent
+      - approvals
+      - deal-desk
